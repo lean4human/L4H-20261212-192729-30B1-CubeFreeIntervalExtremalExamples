@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty interval gives empty examples and no forbidden configuration. The density at zero, where division is total, does not change any of the four eventual limits.",
+      "clause": "source-claim",
+      "conclusion": "For the two-interval family, two small generators have a pair sum in the excluded middle region. With at most one small generator, the triple sum exceeds the endpoint. For the fourth family two even generators would exceed the endpoint in their sum, while a pair of odds and one even would exceed it in the total whenever the even pair sum is allowed. The other two avoidance checks use residues and the triple-sum endpoint.",
+      "definitions": "The finite sets are the nonmultiples of three, the upper two thirds, the union of the two stated half-open intervals, and the odds together with the selected high even integers.",
+      "dependencies": "Mathlib supplies finite intervals, divisibility and residue arithmetic, the real-valued count and the ordinary filter limit of the density.",
+      "hypotheses": "The filter restricts natural numbers to the initial positive interval. Multiplying through by positive denominators represents each open or closed endpoint with its stated inequality.",
+      "nonvacuity": "The proportions are two of three residue classes, the interval length two thirds, the lengths one ninth plus five ninths, and one half plus one sixth. Endpoint rounding contributes only bounded errors in each count.",
+      "quantifiers": "The finite index selects each of the four individual families, and the avoidance claim quantifies over every natural interval size. Each family has a separate density limit.",
+      "scope_and_credit": "Page two states the examples and their limiting densities. The revised form records the unproved-in-that-paragraph examples and the reference credits the fixed edition for stating them.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6ae78c7149763fbe583bca007deb21e581380859094700984f36cd0d57f4604",
+  "repository": "lean4human/L4H-20261212-192729-30B1-CubeFreeIntervalExtremalExamples",
+  "reviewer_operation": "site-review-mU0V2cUbdAcwy66pfJ44XLZ_JzaLqzaggo6LeOZTqQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The finite index selects each of the four individual families, and the avoidance claim quantifies over every natural interval size. Each family has a separate density limit. The finite sets are the nonmultiples of three, the upper two thirds, the union of the two stated half-open intervals, and the odds together with the selected high even integers. The filter restricts natural numbers to the initial positive interval. Multiplying through by positive denominators represents each open or closed endpoint with its stated inequality. For the two-interval family, two small generators have a pair sum in the excluded middle region. With at most one small generator, the triple sum exceeds the endpoint. For the fourth family two even generators would exceed the endpoint in their sum, while a pair of odds and one even would exceed it in the total whenever the even pair sum is allowed. The other two avoidance checks use residues and the triple-sum endpoint. The empty interval gives empty examples and no forbidden configuration. The density at zero, where division is total, does not change any of the four eventual limits. The proportions are two of three residue classes, the interval length two thirds, the lengths one ninth plus five ninths, and one half plus one sixth. Endpoint rounding contributes only bounded errors in each count. Mathlib supplies finite intervals, divisibility and residue arithmetic, the real-valued count and the ordinary filter limit of the density. Page two states the examples and their limiting densities. The revised form records the unproved-in-that-paragraph examples and the reference credits the fixed edition for stating them.",
+  "source_digest": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c",
+  "target_id": "proposition"
+}
