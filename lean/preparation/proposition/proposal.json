@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each of these has asymptotic density $2/3$.",
+      "id": "source-claim",
+      "lean_fragment": "∀ j : Fin 4,\n    (∀ N : ℕ, ProjectiveCubeFree (CubeIntervalExample j N)) ∧\n    Filter.Tendsto (fun N : ℕ => ((CubeIntervalExample j N).card : ℝ) / N)\n      Filter.atTop (nhds (2 / 3 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-246d57133a07d78d20a63447b076d16e49a72f75",
+  "reading": {
+    "en": {
+      "contribution": "The four lower-bound examples show why the proposed asymptotic constant cannot be decreased.",
+      "credit": "Žarko Ranđelović, Sets without projective cubes in cyclic groups, November 2026 arXiv edition, Section 1, page 2, four interval constructions.",
+      "motivation": "The four lower-bound examples show why the proposed asymptotic constant cannot be decreased.",
+      "statement": "Each of the four displayed interval constructions avoids projective three-cubes for every size and has limiting density two thirds.",
+      "title": "Four dense projective cube-free constructions in intervals"
+    },
+    "zh": {
+      "contribution": "将该出处的完整命题写成闭合的 Lean 命题。",
+      "credit": "Žarko Ranđelović，《循环群中不含射影立方体的集合》，二零二六年十一月预印本第一版。Section 1, page 2, four interval constructions。",
+      "motivation": "对《四类高密度的区间射影立方体自由集合》作独立核验。",
+      "statement": "原文列出的四类区间构造在每个规模下都不含三维射影立方体，且密度分别趋近三分之二。",
+      "title": "四类高密度的区间射影立方体自由集合"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192729-30B1-CubeFreeIntervalExtremalExamples",
+  "review_scope": {
+    "boundary_cases": "Every construction is empty when the ambient interval is empty. Division at zero does not affect the limit at infinity.",
+    "correspondence": {
+      "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+      "correspondence": "An index chooses one of four deterministic finite sets. Cross multiplication represents the stated half-open intervals with no rounding ambiguity. The limit separately quantifies every family.",
+      "definitions": "Use integers in the initial interval. The four selections use the nonzero residue classes modulo three, the upper two thirds, two rational subintervals, and the union of the odd residues with the top even residues.",
+      "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+      "reviewer": "site-review-mU0V2cUbdAcwy66pfJ44XLZ_JzaLqzaggo6LeOZTqQE",
+      "scope": "The four lower-bound examples show why the proposed asymptotic constant cannot be decreased.",
+      "source_statement": "The point quotation is from Section 1, page 2, four interval constructions of the cited edition."
+    },
+    "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+    "domains": "An index chooses one of four deterministic finite sets. Cross multiplication represents the stated half-open intervals with no rounding ambiguity. The limit separately quantifies every family.",
+    "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+    "preparer": "site-publication-246d57133a07d78d20a63447b076d16e49a72f75",
+    "reviewer": "site-review-mU0V2cUbdAcwy66pfJ44XLZ_JzaLqzaggo6LeOZTqQE",
+    "source_sha256": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c",
+    "target_digest": "ac8760f8ef8b518f3aac72d424e45e115c8bcc6d8fbffc1eefb82d16cc0c3aee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "locator": "Section 1, page 2, four interval constructions",
+    "path": "README.md",
+    "prior_credit": "Žarko Ranđelović records the four constructions and states their common limiting density. Yuchen Meng records the first two constructions in his 2026 article.",
+    "revision": "246d57133a07d78d20a63447b076d16e49a72f75",
+    "sha256": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c"
+  },
+  "source_digest": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c",
+  "sources": {
+    "README.md": {
+      "sha256": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ProjectiveCubeFree {G : Type} [AddCommMonoid G] (A : Finset G) : Prop :=\n  ¬ ∃ x y z : G, x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ x + y ∈ A ∧ x + z ∈ A ∧\n    y + z ∈ A ∧ x + y + z ∈ A\n\ndef CubeIntervalExample (j : Fin 4) (N : ℕ) : Finset ℕ :=\n  (Finset.Icc 1 N).filter fun x =>\n    if j = 0 then x % 3 ≠ 0\n    else if j = 1 then N < 3 * x\n    else if j = 2 then (N < 9 * x ∧ 9 * x ≤ 2 * N) ∨ 4 * N < 9 * x\n    else x % 2 = 1 ∨ (x % 2 = 0 ∧ 2 * N < 3 * x)\n\ndef wishpool_target_prop : Prop :=\n  ∀ j : Fin 4,\n    (∀ N : ℕ, ProjectiveCubeFree (CubeIntervalExample j N)) ∧\n    Filter.Tendsto (fun N : ℕ => ((CubeIntervalExample j N).card : ℝ) / N)\n      Filter.atTop (nhds (2 / 3 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "ac8760f8ef8b518f3aac72d424e45e115c8bcc6d8fbffc1eefb82d16cc0c3aee"
+  },
+  "target_id": "proposition"
+}
