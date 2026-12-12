@@ -24,6 +24,30 @@
           "value": "本题对应原文陈述《四类高密度的区间射影立方体自由集合》，给出可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "Every construction is empty when the ambient interval is empty. Division at zero does not affect the limit at infinity.",
+        "correspondence": {
+          "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+          "correspondence": "An index chooses one of four deterministic finite sets. Cross multiplication represents the stated half-open intervals with no rounding ambiguity. The limit separately quantifies every family.",
+          "definitions": "Use integers in the initial interval. The four selections use the nonzero residue classes modulo three, the upper two thirds, two rational subintervals, and the union of the odd residues with the top even residues.",
+          "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+          "reviewer": "site-review-mU0V2cUbdAcwy66pfJ44XLZ_JzaLqzaggo6LeOZTqQE",
+          "scope": "The four lower-bound examples show why the proposed asymptotic constant cannot be decreased.",
+          "source_statement": "The point quotation is from Section 1, page 2, four interval constructions of the cited edition."
+        },
+        "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+        "domains": "An index chooses one of four deterministic finite sets. Cross multiplication represents the stated half-open intervals with no rounding ambiguity. The limit separately quantifies every family.",
+        "evidence": {
+          "audit_sha256": "d943eef35ce734b2b4fe13c52337c0ee9706e2de2bc0dad79f6d1f9661284887",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6ae78c7149763fbe583bca007deb21e581380859094700984f36cd0d57f4604"
+        },
+        "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+        "preparer": "site-publication-246d57133a07d78d20a63447b076d16e49a72f75",
+        "reviewer": "site-review-mU0V2cUbdAcwy66pfJ44XLZ_JzaLqzaggo6LeOZTqQE",
+        "source_sha256": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c",
+        "target_digest": "ac8760f8ef8b518f3aac72d424e45e115c8bcc6d8fbffc1eefb82d16cc0c3aee"
+      },
       "source": {
         "authors": [
           "Žarko Ranđelović"
@@ -34,7 +58,7 @@
         "revision": "246d57133a07d78d20a63447b076d16e49a72f75",
         "sha256": "1e8356f9933c815902ce9cd45137a744df006da3b973bc522dda13ea72242c2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac8760f8ef8b518f3aac72d424e45e115c8bcc6d8fbffc1eefb82d16cc0c3aee"
     }
   }
